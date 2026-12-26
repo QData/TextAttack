@@ -44,7 +44,7 @@ class WordMerge(Transformation):
 
         for constraint in pre_transformation_constraints:
             allowed_indices = constraint(current_text, self)
-            for i in indices_to_modify:
+            for i in list(indices_to_modify):
                 if i not in allowed_indices and i + 1 not in allowed_indices:
                     indices_to_modify.remove(i)
 
