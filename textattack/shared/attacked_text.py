@@ -101,7 +101,7 @@ class AttackedText:
 
         self.attack_attrs.pop("last_transformation", None)
 
-        for key in self.attack_attrs:
+        for key in list(self.attack_attrs):
             if isinstance(self.attack_attrs[key], torch.Tensor):
                 self.attack_attrs.pop(key, None)
 
